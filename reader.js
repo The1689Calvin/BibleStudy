@@ -10,40 +10,6 @@ const iconPaths = {
   "feather": "<path d=\"M4.8 18.8C4 12.2 6.7 7.1 13 4c2.5-1.2 6.8-2 8.5-1.7 0 3.4-1 7.1-2.8 10L14 14l3.1.2c-3.2 3.6-7.2 5-12.3 4.6ZM2 22 15.5 8.3M9 15v-3\"/>",
   "hands": "<path d=\"m1 18 4.2-4.1 2-5.7 2.4-3 .9-3c.4-1.2 1.5-.7 1.5.8v10c0 3-1.6 4.6-4 6l-3 3M7 14l2-4c.7-1.8 2.5-1 1.9.8l-1 3.3M23 18l-4.2-4.1-2-5.7-2.4-3-.9-3C13.1 1 12 1.5 12 3m0 10c0 3 1.6 4.6 4 6l3 3m-2-8-2-4c-.7-1.8-2.5-1-1.9.8l1 3.3M2.8 16.2l4.6 4M21.2 16.2l-4.6 4\"/>"
 };
-const readings = [
-  {
-    ref:'Verses 1-2',image:'A pilgrim looks across the valley toward the sunrise.',
-    passage: words.innerHTML.trim(),
-    title:'The Maker of the mountains',
-    reflection:'The pilgrim can see the mountains. He cannot see the whole road ahead. Yet he knows the name of the One who made those mountains. We can speak that name while we wait for answers.',
-    question:'What are you longing to know today? What do you already know about the God who hears you?',
-    prayer:'Father, You made the heavens and the earth. You know what we need before we ask. When all we can see is the climb ahead, lift our eyes to You. Help us trust You as we wait. In Jesus\' name, amen.'
-  },
-  {
-    ref:'Verse 4',image:'A pilgrim rests by lantern light under the stars.',
-    passage:'<blockquote><span>Behold, He who keeps Israel</span><em><span>Will not slumber</span><span>and will not sleep.</span></em></blockquote>',
-    title:'While you sleep',
-    reflection:'In verse 3 the psalmist looks down at a single foot on a rough path. In verse 4 he looks out over all Israel. The same God keeps watch over His people and attends to each unsteady step.',
-    question:'When you lie down tonight, what care can you leave in His hands?',
-    prayer:'Father, You know how tired we are. Even when we lie awake, we are in Your care. Give us rest tonight, and keep those we love when we cannot be beside them. In Jesus\' name, amen.'
-  },
-  {
-    ref:'Verse 5',image:'The pilgrim sits in the shade of an oak beside a stream.',
-    passage:'<blockquote><span>Yahweh is your keeper;</span><em><span>Yahweh is your shade</span><span>on your right hand.</span></em></blockquote>',
-    title:'Shade along the way',
-    reflection:'Shade helps a traveler only when it falls where he stands. Verses 5 and 6 bring God\'s care that close, day and night. Christ, our great High Priest, knows our weakness and welcomes us to seek mercy today (Hebrews 4:14-16).',
-    question:'What particular mercy do you need from Christ in this hour?',
-    prayer:'Lord Jesus, You know our weakness. Give us patience with one another and grace for the work of this day. Help us to notice the weary person beside us and to share the kindness we have received from You. Amen.'
-  },
-  {
-    ref:'Verse 8',image:'The pilgrim approaches an open city gate in the evening light.',
-    passage:'<blockquote><span>Yahweh will keep your</span><span>going out and your coming in</span><em><span>From now until forever.</span></em></blockquote>',
-    title:'Kept all the way home',
-    reflection:'What does it mean for God to keep our souls when suffering comes? Jesus prayed for His people to be kept from the evil one (John 17:15). He died and rose again. Even death cannot separate us from His love (Romans 8:38-39).',
-    question:'How does belonging to Christ forever change the way you face tomorrow?',
-    prayer:'Father, go with us when we leave this place. Whatever news we carry home, keep us trusting in Your Son. Thank You that His life is our life, now and forever. Bring us safely home to You. Amen.'
-  }
-];
 const actions = {
   scripture:[['Reflect','feather','reflect'], ['Pray','hands','pray']],
   reflect:[['Pray','hands','pray'], ['Scripture','book','scripture']],
@@ -96,7 +62,7 @@ function show(target, newMode='scripture'){
     else button.removeAttribute('aria-current');
     views[i].classList.toggle('current',i===index);
   });
-  $('#verseLabel').textContent=mode==='scripture'?r.ref:(mode==='reflect'?'Reflect':'Pray')+' · Verses '+(index*2+1)+'-'+(index*2+2);
+  $('#verseLabel').textContent=mode==='scripture'?r.ref:(mode==='reflect'?'Reflect':'Pray')+' · Verses '+r.range;
   $('#credit').hidden=mode!=='scripture';
   if(mode==='scripture') words.innerHTML=r.passage;
   else if(mode==='reflect'){

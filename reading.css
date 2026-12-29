@@ -183,3 +183,38 @@ blockquote .linebreak{display:inline}
  .words p:not(.question,.prayer){font-size:1rem}
  .page:is([data-mode="reflect"],[data-mode="pray"]) .view{height:49%}
 }
+/* Shared navigation for the study library */
+.identity,.library{display:flex;align-items:center}
+.identity{gap:clamp(14px,1.55vw,30px)}
+.library{text-decoration:none;color:inherit;gap:.7rem;font-size:1rem;padding-right:clamp(14px,1.55vw,30px);position:relative;min-height:44px}
+.library:after{content:"";background:currentColor;opacity:.4;height:28px;width:1px;position:absolute;right:0}
+.library:hover span{text-decoration:underline;text-underline-offset:4px}
+.library .mark{width:48px}
+[data-station="1"] .library .mark{filter:brightness(0) invert(.95) sepia(.5)}
+.romans .page[data-station] blockquote{font-size:clamp(2.15rem,min(3.7vw,5.95vh),5rem);line-height:1.115}
+.romans .page[data-station="0"] blockquote{font-size:clamp(2.3rem,min(4.25vw,6.7vh),5.5rem)}
+.romans .page[data-station="2"] blockquote{font-size:clamp(2rem,min(3.5vw,5.8vh),4.8rem)}
+.romans .kicker{letter-spacing:.16em}
+@media(max-width:1100px){.brand span{display:none}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .identity{flex-direction:column;align-items:flex-start;gap:0}
+ .brand span,.library:after{display:none}
+ .library{gap:6px;font-size:.9rem;padding:8px 0;min-height:40px;margin:-12px 0 0}
+ .library .mark{width:28px}
+ .romans .brand h1{font-size:clamp(1.35rem,6.3vw,2rem)}
+ .romans .page[data-station] blockquote,.romans .page[data-station="2"] blockquote{font-size:clamp(1.54rem,6.85vw,3.15rem)}
+ .romans .page[data-station="0"] blockquote{font-size:clamp(1.85rem,8.05vw,3.55rem)}
+ .romans .kicker{letter-spacing:.11em}
+ .romans .tool#timer:has(span:not([hidden])) svg{display:none}
+ .romans .reading .words p:not(.prayer,.question){font-size:clamp(1rem,4.38vw,1.35rem)}
+}
+@media(max-width:355px){
+ .romans .brand h1{font-size:1.18rem}
+ .romans .tools{gap:2px}
+ .romans .tool{min-width:36px}
+ .romans .tool#timer:has(span:not([hidden])){padding:0 5px}
+ .romans .actions .pill{padding-inline:1em}
+}
+@media(max-height:650px) and (min-aspect-ratio:6/5){
+ .romans .page[data-station] main blockquote{font-size:clamp(1.52rem,3.5vw,2rem)}
+}
