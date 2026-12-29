@@ -244,3 +244,41 @@ blockquote .linebreak{display:inline}
 @media(max-height:650px) and (min-aspect-ratio:6/5){
  .corinthians .page[data-station] main blockquote{font-size:clamp(1.52rem,3.5vw,2rem)}
 }
+
+/* Hebrews 4:14-16 */
+.hebrews .page[data-station] blockquote{font-size:clamp(1.9rem,min(3.5vw,5.85vh),4.75rem);line-height:1.12}
+.hebrews .page[data-station="0"] blockquote{font-size:clamp(1.86rem,min(3.42vw,5.3vh),4.6rem)}
+.hebrews .page[data-station="1"] blockquote{font-size:clamp(1.95rem,min(3.85vw,6.15vh),5rem)}
+.hebrews .kicker{letter-spacing:.15em}
+@media(max-width:900px){
+ .hebrews .full span{display:none}
+ .hebrews .full{padding:0}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .hebrews .brand h1{font-size:clamp(1.25rem,6.5vw,2rem)}
+ .hebrews .page[data-station] blockquote{font-size:clamp(1.35rem,7vw,3.15rem)}
+ .hebrews .page[data-station="0"] blockquote{font-size:clamp(1.34rem,6.8vw,3.15rem)}
+ .hebrews .page[data-station="1"] blockquote{font-size:clamp(1.4rem,7.55vw,3.3rem)}
+ .hebrews .kicker{letter-spacing:.11em}
+ .hebrews .tool#timer:has(span:not([hidden])){padding-inline:8px}
+ .hebrews .tool#timer:has(span:not([hidden])) svg{display:none}
+ .hebrews .reading .words p:not(.prayer,.question){font-size:clamp(1rem,4.38vw,1.35rem)}
+}
+@media(max-width:355px){
+ .hebrews .tools{gap:2px}
+ .hebrews .tool{min-width:36px}
+ .hebrews .tool#timer:has(span:not([hidden])){padding:0 5px}
+ .hebrews .actions .pill{padding-inline:1em}
+}
+@media(max-height:650px) and (min-aspect-ratio:6/5){
+ .hebrews .page[data-station] main blockquote{font-size:clamp(1.52rem,3.5vw,2rem)}
+}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ .hebrews .page:is([data-mode="reflect"],[data-mode="pray"]) .landscape:before{background:radial-gradient(ellipse 68% 66% at 14% 40%,rgba(var(--wash),.97),rgba(var(--wash),.87) 54%,transparent 88%)}
+}
+@media(max-width:760px) and (max-aspect-ratio:6/5),(max-aspect-ratio:4/5){
+ .hebrews .page:is([data-mode="reflect"],[data-mode="pray"]) .landscape:before{background:linear-gradient(rgb(var(--wash)) 45%,rgba(var(--wash),.93) max(55%,100% - 39svh),transparent max(73%,100% - 22svh))}
+}
+@media(max-height:740px) and (max-width:480px){
+ .hebrews .page[data-station="0"]:not([data-mode="reflect"],[data-mode="pray"]) main{padding-top:4svh;padding-bottom:21svh}
+}
