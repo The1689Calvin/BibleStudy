@@ -58,3 +58,6 @@ dialog h3{font:1.65rem/1.3 var(--serif);-webkit-text-stroke:.45px;color:#7f5622;
 }
 @media(max-width:350px){#help svg{display:none}.brand{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#guide{max-height:88vh;max-height:88svh;overscroll-behavior:contain}
+#guide form{position:sticky;top:0;height:0}
+#guide .close{top:-13px;right:-17px;background:var(--paper)}

@@ -104,6 +104,87 @@ page.addEventListener('touchend',e=>{
   swipe=null;
 },{passive:true});
 $('#lsb').onclick=()=>$('#source').showModal();
+
+// A new study can opt in by supplying a commentary entry for each reading.
+function installCommentary(source) {
+  const trigger = document.createElement('button');
+  trigger.className = 'pill secondary commentary-button';
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'commentary');
+  trigger.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h14v15H6a2 2 0 0 0 0 4h14M4 20V5a2 2 0 0 1 2-2m13 15v4M9 3v9l3-2 3 2V3"/></svg><span>Commentary</span>';
+  $('.reading .actions').append(trigger);
+
+  const panel = document.createElement('dialog');
+  panel.id = 'commentary';
+  panel.setAttribute('aria-labelledby', 'commentary-title commentary-ref');
+  panel.innerHTML = `
+    <div class="note-header">
+      <div id="commentary-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24">${iconPaths.book}</svg>
+        <span>Matthew Henry's Commentary</span>
+      </div>
+      <button class="close" aria-label="Close commentary" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <div class="note-content" aria-live="polite" aria-atomic="true">
+      <h2 id="commentary-ref"></h2>
+      <figure>
+        <blockquote class="note-quote"></blockquote>
+        <figcaption></figcaption>
+      </figure>
+      <h3>In context</h3>
+      <p class="note-summary"></p>
+      <div class="note-source">
+        <a class="pdf-link" target="_blank" rel="noopener noreferrer">Open PDF
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+        </a>
+        <div><a href="https://www.monergism.com/matthew-henrys-commentary-whole-bible-ebook" target="_blank" rel="noopener noreferrer">Monergism Books</a><span class="pdf-page"></span></div>
+      </div>
+    </div>
+    <div class="note-controls">
+      <button data-step="-1" aria-label="Previous commentary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Previous</button>
+      <span class="note-count"></span>
+      <button data-step="1" aria-label="Next commentary">Next<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>`;
+  document.body.append(panel);
+  const pdf = 'https://www.monergism.com/thethreshold/sdg/henry/Matthew_Henry_Commentary_Volume_' + source.volume + '_Print.pdf';
+  const volume = ['','I','II','III','IV','V','VI'][source.volume];
+  function renderNote() {
+    const note = source.entries[readings[index].range];
+    panel.querySelector('#commentary-ref').textContent = note.ref;
+    panel.querySelector('blockquote').textContent = '"' + note.quote + '"';
+    panel.querySelector('figcaption').textContent = source.author + '  ·  Vol. ' + volume + ', p. ' + note.page;
+    panel.querySelector('.note-summary').textContent = note.summary;
+    panel.querySelector('.note-count').textContent = (index + 1) + ' of ' + readings.length;
+    const link = panel.querySelector('.pdf-link');
+    link.href = pdf + '#page=' + note.pdfPage;
+    link.setAttribute('aria-label', 'Open PDF for ' + note.ref + ', page ' + note.pdfPage + ' in a new tab');
+    panel.querySelector('.pdf-page').textContent = 'PDF page ' + note.pdfPage;
+    panel.scrollTop = 0;
+  }
+  function moveNote(step) {
+    show(index + step, mode);
+    renderNote();
+  }
+  trigger.onclick = () => {
+    renderNote();
+    panel.showModal();
+  };
+  for(const button of panel.querySelectorAll('[data-step]')){
+    button.onclick = () => moveNote(Number(button.dataset.step));
+  }
+  panel.addEventListener('keydown', event => {
+    if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if(event.key === 'ArrowRight' || event.key === 'ArrowLeft'){
+      event.preventDefault();
+      moveNote(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+}
+if(typeof commentary !== 'undefined' && readings.every(r => commentary.entries[r.range])) {
+  installCommentary(commentary);
+}
 all('dialog').forEach(dialog=>{
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{

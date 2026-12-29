@@ -32,3 +32,39 @@ const readings = [
     prayer:"Father, You know what lies ahead of us today. Have mercy on us for Jesus' sake. Give us patience while we wait, courage for the next hard thing, and eyes to see who else needs our care. Amen."
   }
 ];
+
+// Printed folios differ from the PDF viewer page numbers. Keys match the reading ranges.
+const commentary = {
+  "author": "William Tong",
+  "volume": 6,
+  "entries": {
+    "4:14": {
+      "ref": "Hebrews 4:14",
+      "quote": "faint types and shadows of Christ",
+      "summary": "Tong recalls the day Israel's high priest disappeared from sight behind the veil. That yearly entrance pointed forward to Jesus. Having offered Himself for us on earth, He entered heaven once for all and continues His priestly work there by interceding for us.",
+      "page": 1593,
+      "pdfPage": 1601
+    },
+    "4:15": {
+      "ref": "Hebrews 4:15",
+      "quote": "tenderly concerned for us",
+      "summary": "Tong lingers over the tenderness of the exalted Son. Jesus knows the trials of human life by experience. He endured temptation without yielding to it, so we can tell Him the truth about our weakness and trust His compassion.",
+      "page": 1594,
+      "pdfPage": 1602
+    },
+    "4:16a": {
+      "ref": "Hebrews 4:16a",
+      "quote": "There grace reigns",
+      "summary": "Tong hears two invitations in the name of the throne. A throne calls for reverence before the King. Grace gives even a sinner courage to approach Him. Through our great High Priest we can speak freely to God as children addressing their Father.",
+      "page": 1594,
+      "pdfPage": 1602
+    },
+    "4:16b": {
+      "ref": "Hebrews 4:16b",
+      "quote": "mercy to pardon all our sins and grace to purify our souls.",
+      "summary": "Tong suggests praying today for the hour when we will most need help. Prosperity can tempt us as surely as trouble can. He even encourages us to make a habit of asking God now for the mercy we will need on our last day.",
+      "page": 1595,
+      "pdfPage": 1603
+    }
+  }
+};

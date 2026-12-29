@@ -282,3 +282,77 @@ blockquote .linebreak{display:inline}
 @media(max-height:740px) and (max-width:480px){
  .hebrews .page[data-station="0"]:not([data-mode="reflect"],[data-mode="pray"]) main{padding-top:4svh;padding-bottom:21svh}
 }
+
+/* Keep the three reading actions together, including when text is enlarged. */
+.reading .actions{flex-wrap:wrap;gap:clamp(8px,1vw,14px)}
+.reading .actions .pill{padding-inline:clamp(15px,1.55vw,30px)}
+@media(max-width:1080px){
+ .reading .actions .pill{padding-inline:14px;gap:7px;font-size:.945rem}
+ .reading .actions .commentary-button svg{display:none}
+}
+@media(max-width:480px){
+ .reading .actions{gap:6px}
+ .reading .actions .pill{font-size:clamp(.85rem,3.8vw,.98rem);padding-inline:clamp(9px,2.75vw,14px);gap:5px}
+ .reading .actions .pill svg{width:1.15em;height:1.15em}
+}
+@media(max-width:365px), (min-width:761px) and (max-width:890px){
+ .reading .actions .pill svg{display:none}
+}
+@media(max-width:355px){
+ body .page .reading .actions .pill{padding-inline:9px;font-size:.84rem}
+}
+body:has(#commentary[open]){overflow:hidden}
+#commentary{
+ --sheet:#fff8e9;--text:#1d392f;--tone:#805621;--muted:#60654e;--line:#c1a47791;
+ --pad:clamp(20px,5.7vw,36px);
+ width:min(540px,93vw);max-height:92vh;max-height:92svh;
+ padding:0;background:var(--sheet);color:var(--text);
+ border:1px solid var(--line);border-radius:20px;overscroll-behavior:contain;scroll-padding-block:68px;
+}
+.page[data-station="1"] ~ #commentary{
+ --sheet:#092435;--text:#fff6df;--tone:#f7d39c;--muted:#d9d4c5;--line:#e3c49659;
+ color-scheme:dark
+}
+#commentary::backdrop{background:#071a1894;backdrop-filter:blur(5px)}
+#commentary a{color:inherit;text-underline-offset:3px}
+#commentary .note-header,#commentary-title,.note-source,.pdf-link,.note-controls,.note-controls button{display:flex;align-items:center}
+.note-header{position:sticky;z-index:1;top:0;justify-content:space-between;background:var(--sheet);padding:10px 13px 10px var(--pad);border-bottom:1px solid var(--line)}
+#commentary-title{gap:10px;color:var(--tone);font-weight:700;font-size:.94rem;line-height:1.25}
+#commentary-title svg{width:23px;height:23px;flex:none}
+#commentary .close{position:static;flex:none}
+#commentary button:hover{background:var(--line)}
+.note-content{padding:clamp(20px,4vh,34px) var(--pad) clamp(20px,3.4vh,30px)}
+#commentary-ref{margin:0;font-size:clamp(1.95rem,7.9vw,2.65rem);line-height:1.05}
+#commentary figure{margin:1.2rem 0 1.55rem;border-left:2px solid var(--line);padding-left:18px}
+#commentary .note-quote{font:italic clamp(1.45rem,5.65vw,1.95rem)/1.15 var(--serif);letter-spacing:-.015em;-webkit-text-stroke:.26px}
+#commentary figcaption{font:normal .88rem/1.4 Sans,Arial,sans-serif;color:var(--muted);margin-top:10px}
+#commentary h3{margin:0 0 .5rem;color:var(--tone);font-size:.735rem;text-transform:uppercase;letter-spacing:.15em}
+#commentary .note-summary{margin:0;font:clamp(1.025rem,3.85vw,1.14rem)/1.52 Georgia,serif;text-wrap:pretty}
+.note-source{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;gap:17px}
+#commentary .pdf-link{padding:0 18px;min-height:45px;gap:6px;justify-content:center;background:var(--text);color:var(--sheet);font-size:.935rem;border-radius:26px;text-decoration:none;white-space:nowrap}
+#commentary .pdf-link:hover{opacity:.88}
+.pdf-link svg{width:18px;height:18px}
+.note-source div{font-size:.84rem;line-height:1.5}
+.pdf-page{display:block;color:var(--muted)}
+.note-controls{position:sticky;bottom:0;background:var(--sheet);justify-content:space-between;border-top:1px solid var(--line);padding:8px calc(var(--pad) - 11px);font-size:.92rem}
+.note-controls button{min-height:44px;gap:4px;padding:0 8px;border-radius:22px}
+.note-controls button:last-child{padding-left:14px}
+.note-count{position:absolute;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums}
+@media(max-width:380px){
+ #commentary-title{font-size:.86rem;gap:7px}
+ #commentary-title svg{width:20px;height:20px}
+ .note-header{padding:6px 7px 6px var(--pad)}
+ #commentary .pdf-link{padding-inline:12px;font-size:.85rem}
+ .note-source{gap:12px}
+ .note-source div,.note-count{font-size:.78rem}
+ .note-controls button{font-size:.86rem}
+ #commentary-ref{font-size:clamp(1.52rem,7.85vw,1.9rem)}
+}
+@media(max-height:690px){
+ .note-header{padding-block:5px}
+ .note-content{padding-block:18px}
+ #commentary figure{margin-block:14px 17px}
+ #commentary .note-summary{font-size:1rem;line-height:1.41}
+ .note-source{margin-top:16px;padding-top:14px}
+ .note-controls{padding-block:4px}
+}

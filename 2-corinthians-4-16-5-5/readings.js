@@ -32,3 +32,39 @@ const readings = [
     prayer:"Father, thank You for giving us Your Holy Spirit. When we can only groan, help us remember that He dwells in us. As we wait for the resurrection, teach us to comfort one another with Your promise. In Christ's name, amen."
   }
 ];
+
+// Printed folios differ from the PDF viewer page numbers. Keys match the reading ranges.
+const commentary = {
+  "author": "Daniel Mayo",
+  "volume": 6,
+  "entries": {
+    "4:16": {
+      "ref": "2 Corinthians 4:16",
+      "quote": "Where the good work is begun there is more work to be done",
+      "summary": "Mayo observes that even the most mature Christian needs daily renewal. A sick body and a growing faith can belong to the same person. He sees a particular mercy when the very trial that weakens the body becomes an occasion for growth in the soul.",
+      "page": 1072,
+      "pdfPage": 1080
+    },
+    "4:17-18": {
+      "ref": "2 Corinthians 4:17-18",
+      "quote": "the balance of the sanctuary",
+      "summary": "Mayo pictures two pans of a scale. In one Paul places all he has suffered. In the other he places the glory God has promised. Faith brings the unseen weight into the reckoning, and suddenly the comparison looks very different.",
+      "page": 1072,
+      "pdfPage": 1080
+    },
+    "5:1-3": {
+      "ref": "2 Corinthians 5:1-3",
+      "quote": "such as have walked with God here shall dwell with God for ever.",
+      "summary": "Mayo invites us to picture a tent coming down. Someone draws out the pegs and loosens the ropes. That is how fragile our earthly dwelling is. The believer who grieves its loss can also long for the permanence of the Father's house.",
+      "page": 1074,
+      "pdfPage": 1082
+    },
+    "5:4-5": {
+      "ref": "2 Corinthians 5:4-5",
+      "quote": "an earnest is part of payment, and secures the full payment.",
+      "summary": "Mayo uses the old word earnest for a first payment that guarantees the rest. The comfort the Spirit gives us today is already a taste of the comfort we will enjoy forever. God is preparing us for that life even as we wait for it.",
+      "page": 1075,
+      "pdfPage": 1083
+    }
+  }
+};

@@ -32,3 +32,39 @@ const readings = [
     prayer:'Father, You know the future we fear and the limits of our strength. When we cannot see what lies ahead, help us remember that we belong to Your Son, even in death. In His name, amen.'
   }
 ];
+
+// Printed folios differ from the PDF viewer page numbers. Keys match the reading ranges.
+const commentary = {
+  "author": "John Evans",
+  "volume": 6,
+  "entries": {
+    "31-32": {
+      "ref": "Romans 8:31-32",
+      "quote": "argue against our fears of want",
+      "summary": "Evans follows Paul's argument from the greater gift to the smaller. The Father gave His Son for us while we were enemies. Now that we are His children, we can trust His wisdom about what we need on the way to our inheritance.",
+      "page": 736,
+      "pdfPage": 744
+    },
+    "33-34": {
+      "ref": "Romans 8:33-34",
+      "quote": "a plea which cannot be overruled",
+      "summary": "Evans imagines the accusations coming from God's law, our own conscience, and the devil. To answer them, he asks who sits as Judge. The very God we offended has justified us, and the Christ who died for us now pleads our cause.",
+      "page": 736,
+      "pdfPage": 744
+    },
+    "35-37": {
+      "ref": "Romans 8:35-37",
+      "quote": "A strange way of conquering",
+      "summary": "How can people who die for their faith be called conquerors? Evans points to the cross, where Christ triumphed even as His enemies put Him to death. Those who suffer for Him share in His victory as His Spirit gives them strength to endure.",
+      "page": 738,
+      "pdfPage": 746
+    },
+    "38-39": {
+      "ref": "Romans 8:38-39",
+      "quote": "Time shall not separate us, eternity shall not.",
+      "summary": "Evans distinguishes the pain we feel today from the fear of what might happen tomorrow. Time can take away what we now enjoy. Yet when tomorrow becomes today, we will find that the love of Christ has come with us.",
+      "page": 739,
+      "pdfPage": 747
+    }
+  }
+};

@@ -32,3 +32,39 @@ const readings = [
     prayer:'Father, go with us when we leave this place. Whatever news we carry home, keep us trusting in Your Son. Thank You that His life is our life, now and forever. Bring us safely home to You. Amen.'
   }
 ];
+
+// Printed folios differ from the PDF viewer page numbers. Keys match the reading ranges.
+const commentary = {
+  "author": "Matthew Henry",
+  "volume": 3,
+  "entries": {
+    "1-2": {
+      "ref": "Psalm 121:1-2",
+      "quote": "look beyond instruments to God",
+      "summary": "Henry asks where our eyes stop when we look for help. The hills might stand for powerful people we hope will come to our aid. Even when help comes through a friend, the Maker of heaven and earth is the One who made that friend able to help.",
+      "page": 1348,
+      "pdfPage": 1357
+    },
+    "3-4": {
+      "ref": "Psalm 121:3-4",
+      "quote": "he is never weary",
+      "summary": "Henry notices how the psalm moves from one traveler's foot to all Israel. A shepherd who guards a flock cares for each sheep in it. The same wisdom and power that preserve the whole church attend to the believer who lies awake tonight.",
+      "page": 1349,
+      "pdfPage": 1358
+    },
+    "5-6": {
+      "ref": "Psalm 121:5-6",
+      "quote": "The right hand is the working hand",
+      "summary": "Henry pauses over the place where the shade falls. God's help is close at hand as His people go about their duties. Henry thinks of Israel on the march, sheltered from the desert sun by the cloud and kept through the night by the fire.",
+      "page": 1350,
+      "pdfPage": 1359
+    },
+    "7-8": {
+      "ref": "Psalm 121:7-8",
+      "quote": "a protection for life, never out of date",
+      "summary": "Henry sees a lifetime in the rhythm of leaving home and returning. A worker goes out in the morning and comes home at dusk. So the Lord accompanies His people through their years of labor and brings them home to rest when their work is done.",
+      "page": 1351,
+      "pdfPage": 1360
+    }
+  }
+};
