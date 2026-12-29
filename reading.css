@@ -218,3 +218,29 @@ blockquote .linebreak{display:inline}
 @media(max-height:650px) and (min-aspect-ratio:6/5){
  .romans .page[data-station] main blockquote{font-size:clamp(1.52rem,3.5vw,2rem)}
 }
+
+/* The longer reference and the selected lines span two chapters. */
+.corinthians .page[data-station] blockquote{font-size:clamp(1.9rem,min(3.42vw,5.65vh),4.75rem);line-height:1.13}
+.corinthians .kicker{letter-spacing:.15em}
+@media(max-width:1220px){.corinthians .brand span{display:none}}
+@media(max-width:920px){
+ .corinthians .full span{display:none}
+ .corinthians .full{padding:0}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .corinthians .brand h1{font-size:clamp(1rem,5.85vw,2rem)}
+ .corinthians .page[data-station] blockquote{font-size:clamp(1.34rem,6.53vw,3.15rem)}
+ .corinthians .kicker{letter-spacing:.11em}
+ .corinthians .tool#timer:has(span:not([hidden])){padding-inline:8px}
+ .corinthians .tool#timer:has(span:not([hidden])) svg{display:none}
+ .corinthians .reading .words p:not(.prayer,.question){font-size:clamp(1rem,4.38vw,1.35rem)}
+}
+@media(max-width:355px){
+ .corinthians .tools{gap:2px}
+ .corinthians .tool{min-width:36px}
+ .corinthians .tool#timer:has(span:not([hidden])){padding:0 5px}
+ .corinthians .actions .pill{padding-inline:1em}
+}
+@media(max-height:650px) and (min-aspect-ratio:6/5){
+ .corinthians .page[data-station] main blockquote{font-size:clamp(1.52rem,3.5vw,2rem)}
+}

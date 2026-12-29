@@ -62,7 +62,7 @@ function show(target, newMode='scripture'){
     else button.removeAttribute('aria-current');
     views[i].classList.toggle('current',i===index);
   });
-  $('#verseLabel').textContent=mode==='scripture'?r.ref:(mode==='reflect'?'Reflect':'Pray')+' · Verses '+r.range;
+  $('#verseLabel').textContent=mode==='scripture'?r.ref:(mode==='reflect'?'Reflect':'Pray')+' · '+(r.range.includes(':')?r.range:'Verses '+r.range);
   $('#credit').hidden=mode!=='scripture';
   if(mode==='scripture') words.innerHTML=r.passage;
   else if(mode==='reflect'){
