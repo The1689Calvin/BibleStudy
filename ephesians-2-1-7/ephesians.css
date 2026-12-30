@@ -1,0 +1,30 @@
+.ephesians .page[data-station] blockquote{font-size:clamp(1.75rem,min(3.32vw,5.55vh),4.65rem);line-height:1.13}
+.ephesians .page[data-station="1"] blockquote{font-size:clamp(1.75rem,min(3.53vw,5.65vh),4.85rem)}
+.ephesians .page[data-station="2"] .reading{width:48vw}
+.page:not([data-station="3"]) .continue{display:none}
+.reading .continue{padding:0 13px;border-radius:12px;background:rgba(var(--wash),.86);backdrop-filter:blur(5px)}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ .ephesians .page[data-station="3"] .landscape:before{background:radial-gradient(ellipse 71% 75% at 11% 42%,rgba(var(--wash),.97),rgba(var(--wash),.9) 53%,transparent 85%)}
+ .ephesians .page[data-station="3"] .brand{filter:drop-shadow(0 0 6px var(--paper)) drop-shadow(0 0 4px var(--paper))}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .ephesians .page[data-station] blockquote{font-size:clamp(1.24rem,6.73vw,3.05rem)}
+ .ephesians .page[data-station="2"] .reading{width:100%}
+ .ephesians .page[data-station="1"] .view{bottom:5svh;object-position:89% bottom}
+ .ephesians .page[data-station="1"] .landscape:after{background:linear-gradient(to top,#041725 6svh,#05182299 12svh,transparent 19svh)}
+ .ephesians .page[data-station="3"] .view{object-position:93% bottom}
+ .ephesians .page[data-station="3"] .landscape:before{background:linear-gradient(rgb(var(--wash)) 43%,rgba(var(--wash),.95) 57%,transparent 74%)}
+ .ephesians .kicker{gap:.67em;letter-spacing:.09em}
+ .ephesians .rule{width:23px}
+ .reading .continue{font-size:.86rem;margin-top:10px}
+}
+@media(max-width:355px){
+ .ephesians .rule{width:12px}
+ .ephesians .kicker{gap:6px}
+ .ephesians #outlineButton{padding-inline:9px}
+ .ephesians #credit{gap:8px}
+}
+@media(max-height:650px) and (min-aspect-ratio:6/5){
+ .ephesians .page[data-station] main blockquote{font-size:clamp(1.3rem,3.2vw,2rem)}
+ .ephesians .page[data-station="2"] .reading{width:56vw}
+}
