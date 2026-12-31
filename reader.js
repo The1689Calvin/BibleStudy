@@ -56,7 +56,7 @@ function show(target, newMode='scripture'){
   sharpen(views[index]);
   page.dataset.station=index;
   page.dataset.mode=mode;
-  $('meta[name="theme-color"]').content=index===1?'#051d2e':'#fff2d9';
+  $('meta[name="theme-color"]').content=r.theme || (index===1?'#051d2e':'#fff2d9');
   stops.forEach((button,i)=>{
     if(i===index) button.setAttribute('aria-current','step');
     else button.removeAttribute('aria-current');
