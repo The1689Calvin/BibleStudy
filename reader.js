@@ -3,6 +3,8 @@ const $ = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
 const page = $('.page');
 const words = $('.words');
+const verseLabel = $('#verseLabel');
+window.ScriptureLinks?.reading(verseLabel, words, readings[0].range);
 const iconPaths = {
   "audible": "<path d=\"M2 9h4l5-4.5v15L6 15H2zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14\"/>",
   "mute": "<path d=\"M3 9h4l5-4.5v15L7 15H3zM16 10l5 5m0-5-5 5\"/>",
@@ -62,7 +64,7 @@ function show(target, newMode='scripture'){
     else button.removeAttribute('aria-current');
     views[i].classList.toggle('current',i===index);
   });
-  $('#verseLabel').textContent=mode==='scripture'?r.ref:(mode==='reflect'?'Reflect':'Pray')+' · '+(r.range.includes(':')?r.range:'Verses '+r.range);
+  verseLabel.textContent=mode==='scripture'?r.ref:(mode==='reflect'?'Reflect':'Pray')+' · '+(r.range.includes(':')?r.range:'Verses '+r.range);
   $('#credit').hidden=mode!=='scripture';
   if(mode==='scripture') words.innerHTML=r.passage;
   else if(mode==='reflect'){
@@ -74,6 +76,7 @@ function show(target, newMode='scripture'){
     const prayer=document.createElement('p'); prayer.className='prayer'; prayer.textContent=r.prayer;
     words.replaceChildren(prayer);
   }
+  window.ScriptureLinks?.reading(verseLabel, words, r.range);
   ['#first','#second'].forEach((button,i)=>{
     const [label,symbol]=actions[mode][i];
     $(button+' span').textContent=label;
@@ -156,6 +159,8 @@ function installCommentary(source) {
     panel.querySelector('blockquote').textContent = '"' + note.quote + '"';
     panel.querySelector('figcaption').textContent = source.author + '  ·  Vol. ' + volume + ', p. ' + note.page;
     panel.querySelector('.note-summary').textContent = note.summary;
+    const range = readings[index].range;
+    window.ScriptureLinks?.linkify(panel.querySelector('.note-content'), range.includes(':') ? range.split(':')[0] : undefined);
     panel.querySelector('.note-count').textContent = (index + 1) + ' of ' + readings.length;
     const link = panel.querySelector('.pdf-link');
     link.href = pdf + '#page=' + note.pdfPage;

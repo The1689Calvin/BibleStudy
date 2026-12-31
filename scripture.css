@@ -1,0 +1,82 @@
+/* The reference and the action beside it are independent tap targets. */
+a.scripture-ref{
+  color:inherit;text-decoration-line:underline;text-decoration-thickness:.065em;
+  text-underline-offset:.16em;text-decoration-color:currentColor;
+  text-decoration-color:color-mix(in srgb,currentColor 58%,transparent);
+  border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+p .scripture-ref,.outline-text .scripture-ref{color:var(--gold);font-weight:inherit}
+p a.scripture-ref,.note-quote a.scripture-ref{display:inline-block;max-width:100%;text-indent:0}
+a.scripture-ref:hover,a.scripture-ref:focus-visible{text-decoration-color:currentColor;text-decoration-thickness:.095em}
+:is(h1,h2) .scripture-ref{text-decoration-thickness:1px;text-underline-offset:.12em}
+.study .scripture-ref{text-decoration-color:#ad844d}
+.study .scripture-ref:hover{color:var(--gold)}
+#verseLabel a{display:inline-block;padding:.55em 0;margin:-.55em 0}
+#outline .outline-point{display:flex;align-items:center;gap:1rem}
+#outline .outline-point button{flex:1 1 auto;width:auto;padding-right:0}
+#outline .outline-point button:after{position:static;display:inline-block;margin-left:.52em;vertical-align:.08em}
+#outline .outline-point>span{flex:none;font-size:.9rem;white-space:nowrap}
+#outline .outline-point a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;justify-content:end}
+div.continue{gap:.8em;max-width:100%;flex-wrap:wrap;row-gap:0}
+.continue>span a,.continue>a{display:inline-flex;align-items:center;gap:.4em;min-height:44px}
+.continue>span a{color:inherit}
+.continue>a{position:relative;text-decoration:none}
+.continue>a:hover{text-decoration:underline;text-underline-offset:3px}
+.continue>a:before{position:absolute;content:"";height:1.1em;width:1px;background:currentColor;opacity:.35}
+.continue>[rel=prev]:before{right:-.4em}
+.continue>[rel=next]:before{left:-.4em}
+@media(max-width:370px){
+ #outline .outline-point{gap:.6rem}
+ div.continue{font-size:.84rem}
+}
+
+/* The publisher renders and scrolls the verses, including its text-size controls. */
+html:has(#passage-viewer[open]){overflow:hidden;overscroll-behavior:none}
+#passage-viewer{
+  --paper:#fff8ea;--forest:#203e35;
+  font:1rem/1.4 Sans,Arial,sans-serif;width:min(555px,95vw);
+  max-width:95vw;max-height:94vh;max-height:94dvh;overflow:auto;
+  margin:auto;padding:0;border:1px solid #dfcba4;border-radius:20px;
+  color:var(--forest);background:var(--paper);box-shadow:0 22px 95px #04181366;
+  overscroll-behavior:contain;
+}
+#passage-viewer::backdrop{background:#071b1ba6;backdrop-filter:blur(4px)}
+.passage-header,.passage-header h2,.passage-header button,.passage-source{
+  display:flex;align-items:center;gap:10px
+}
+.passage-header{
+  justify-content:space-between;padding:7px 10px 4px 19px;
+  position:sticky;top:0;z-index:1;background:var(--paper)
+}
+#passage-viewer .passage-header h2{margin:0;color:#795027;font:700 1rem/1.25 Sans,Arial,sans-serif;letter-spacing:0;-webkit-text-stroke:0}
+#passage-viewer .passage-header svg{width:23px;height:23px;flex:none}
+.passage-header button{flex:none;justify-content:center;width:44px;height:44px;border-radius:50%}
+.passage-header button:hover{background:#ebdfc9}
+.passage-header button:focus-visible,.passage-source:focus-visible{outline-offset:-2px}
+.passage-body{position:relative}
+#passage-viewer iframe{
+  display:block;width:100%;height:452px;max-height:calc(94vh - 108px);
+  max-height:calc(94dvh - 108px);border:0;margin:0;opacity:0
+}
+#passage-viewer iframe:not(.ready){height:152px}
+#passage-viewer iframe.ready{opacity:1}
+#passage-viewer iframe[hidden],#passage-viewer [role=status][hidden]{display:none}
+#passage-viewer [role=status]{
+  margin:0;position:absolute;inset:0;padding:18px 25px;
+  display:grid;place-items:center;text-align:center;font:1.05rem/1.5 Georgia,serif
+}
+.passage-body:has([hidden][title]){min-height:152px}
+.passage-source{
+  font-size:.9rem;min-height:44px;justify-content:center;width:fit-content;
+  margin:-5px auto 5px;padding:4px 10px;color:inherit;text-decoration:underline;text-underline-offset:3px
+}
+.passage-source svg{width:18px;height:18px}
+@media(max-width:380px),(max-height:610px){
+ .passage-header{padding:2px 6px 0 14px}
+ #passage-viewer .passage-header h2{font-size:.9rem;gap:8px}
+ #passage-viewer .passage-header svg{width:21px;height:21px}
+}
+@media(max-height:610px){
+ #passage-viewer{max-height:98vh;max-height:98dvh}
+ #passage-viewer iframe{max-height:calc(98vh - 94px);max-height:calc(98dvh - 94px)}
+}
