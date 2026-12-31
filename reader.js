@@ -4,7 +4,6 @@ const all = s => Array.from(document.querySelectorAll(s));
 const page = $('.page');
 const words = $('.words');
 const verseLabel = $('#verseLabel');
-window.ScriptureLinks?.reading(verseLabel, words, readings[0].range);
 const iconPaths = {
   "audible": "<path d=\"M2 9h4l5-4.5v15L6 15H2zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14\"/>",
   "mute": "<path d=\"M3 9h4l5-4.5v15L7 15H3zM16 10l5 5m0-5-5 5\"/>",
@@ -18,6 +17,38 @@ const actions = {
   pray:[['Scripture','book','scripture'], ['Reflect','feather','reflect']]
 };
 let index=0, mode='scripture';
+
+// Every study gets the same passage viewer. Resolve assets beside this script
+// so the study's folder depth and the GitHub Pages base path do not matter.
+function linkCommentary(content){
+  const range = readings[index].range;
+  window.ScriptureLinks?.linkify(content, range.includes(':') ? range.split(':')[0] : undefined);
+}
+function installScripture(){
+  const base = document.currentScript.src;
+  const css = new URL('scripture.css?v=1', base);
+  if(!all('link[rel="stylesheet"]').some(link => new URL(link.href).pathname === css.pathname)){
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = css.href;
+    document.head.append(style);
+  }
+
+  // The reader stays usable during loading. Catch up with the current
+  // selection even if someone already moved on or opened a note.
+  function ready(){
+    window.ScriptureLinks.reading(verseLabel, words, readings[index].range);
+    const note = $('#commentary .note-content');
+    if(note) linkCommentary(note);
+  }
+  if(window.ScriptureLinks) return ready();
+  const script = document.createElement('script');
+  script.src = new URL('scripture.js?v=2', base).href;
+  script.onload = ready;
+  document.head.append(script);
+}
+installScripture();
+
 const stops=all('.stop'), views=all('.view');
 // Every scene starts with its own embedded image. Keep it in place until
 // the browser has both fetched and decoded the detailed illustration.
@@ -159,8 +190,7 @@ function installCommentary(source) {
     panel.querySelector('blockquote').textContent = '"' + note.quote + '"';
     panel.querySelector('figcaption').textContent = source.author + '  ·  Vol. ' + volume + ', p. ' + note.page;
     panel.querySelector('.note-summary').textContent = note.summary;
-    const range = readings[index].range;
-    window.ScriptureLinks?.linkify(panel.querySelector('.note-content'), range.includes(':') ? range.split(':')[0] : undefined);
+    linkCommentary(panel.querySelector('.note-content'));
     panel.querySelector('.note-count').textContent = (index + 1) + ' of ' + readings.length;
     const link = panel.querySelector('.pdf-link');
     link.href = pdf + '#page=' + note.pdfPage;

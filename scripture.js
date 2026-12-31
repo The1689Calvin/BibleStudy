@@ -2,7 +2,7 @@
 
 // Resolve both named references and short references within a study. Psalm 121
 // uses the chapter number alone. Lettered clauses (1a, 1b) open the whole verse.
-window.ScriptureLinks = (() => {
+window.ScriptureLinks = window.ScriptureLinks || (() => {
   const origin = 'https://read.lsbible.org';
   const names = [
     'Genesis|Gen','Exodus|Exod|Ex','Leviticus|Lev','Numbers|Num','Deuteronomy|Deut|Dt',
@@ -67,10 +67,14 @@ window.ScriptureLinks = (() => {
 
   // Operate on text nodes only. Preserve markup, listeners, and study navigation.
   function linkify(root, activeChapter = chapter){
+    // The reader processes changing text with the active chapter, which may
+    // differ from the chapter in the page heading.
+    const skip = 'a,button,script,style,svg,code,textarea,select,output,#quiet,#message,[contenteditable]' +
+      (root === document.body ? ',#verseLabel,.words,.note-content' : '');
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while(walker.nextNode()){
-      if(!walker.currentNode.parentElement.closest('a,button,script,style,svg,code')){
+      if(!walker.currentNode.parentElement.closest(skip)){
         nodes.push(walker.currentNode);
       }
     }
@@ -181,8 +185,8 @@ window.ScriptureLinks = (() => {
     event.preventDefault();
     openPassage(link);
   });
-  document.querySelectorAll('.study h2, .brand h1, .outline-text, .reading .continue, #source p, #guide p')
-    .forEach(el => linkify(el));
+  // Include new study cards and sections without maintaining a list of layouts.
+  linkify(document.body);
   if(title){
     document.querySelectorAll('.full, #source .read-link').forEach(a => configure(a, a.dataset.passage || title));
   }
