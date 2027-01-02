@@ -148,7 +148,7 @@ dialog,#commentary{border-radius:2px}
  .identity{display:contents}.brand{flex-basis:100%;order:3;text-align:center;justify-content:center}
  header{flex-wrap:wrap}.mark{width:78px}.library{font-size:.94rem}
  h1{font-size:1.95rem}.brand span{font-size:1.15rem}
- .landscape{width:min(77%,336px);margin:4px auto;outline-offset:3px}
+ .landscape{width:min(95%,460px);margin:4px auto;outline-offset:3px}
  .kicker{gap:9px;font-size:.88rem;margin:0 0 .7rem}.rule{display:none}
  #outlineButton{font-size:.9rem;padding:7px;min-height:40px}
  .words blockquote{font-size:clamp(1.4rem,6.1vw,1.9rem)}

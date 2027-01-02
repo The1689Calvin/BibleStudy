@@ -1,5 +1,5 @@
 .year-plan{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,60px);margin:0 auto 28px;border-block:1px solid #bb9d60;color:var(--ink);text-decoration:none;padding:10px 0;font:clamp(24px,3vw,36px)/1.2 var(--serif);background:transparent}
 .year-plan strong{font:700 12px Sans;letter-spacing:.16em;color:#832519}
 .year-plan em{font:16px Sans;background:#790e0b;color:#fffaf1;padding:10px 18px;border-radius:0}
-.year-plan span{background:url(assets/plates/03.webp) center/cover;width:125px;aspect-ratio:1.36;mix-blend-mode:multiply}
+.year-plan span{background:url(assets/plates/03.webp?v=2) center/contain no-repeat;width:125px;aspect-ratio:750/494;mix-blend-mode:multiply}
 @media(max-width:650px){.year-plan span{width:24%}.year-plan em{display:none}.year-plan div:after{content:' →'}.year-plan{letter-spacing:-.03em}}

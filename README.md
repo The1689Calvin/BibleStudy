@@ -18,4 +18,4 @@ The shared reader loads the LSB passage viewer and its styles automatically. Wri
 - In the homepage card, keep the reference in the heading and the Begin study link separate. Keep references outside navigation links and buttons.
 - Check a reference in the outline and a reflection. Closing the LSB window should return you to the same spot. The verses load from LSBible.org when opened.
 
-The library and readers share the parchment, EB Garamond fonts, and Bible emblem in `assets/`. Add one 500 by 372 engraving in `assets/plates/` per reading. Keep the views, navigation stops, and readings in matching order. Use relative paths when linking the reader stylesheet and artwork.
+The library and readers share the parchment, EB Garamond fonts, and Bible emblem in `assets/`. Design a new engraving for each reading around its particular words and theme. Save it in `assets/plates/` (currently 750 by 494 WebP). Include descriptive alt text and the actual dimensions. Keep the entire composition visible. Keep the views, navigation stops, and readings in matching order. Use relative paths when linking the reader stylesheet and artwork.
