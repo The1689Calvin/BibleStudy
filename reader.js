@@ -26,7 +26,7 @@ function linkCommentary(content){
 }
 function installScripture(){
   const base = document.currentScript.src;
-  const css = new URL('scripture.css?v=1', base);
+  const css = new URL('scripture.css?v=3', base);
   if(!all('link[rel="stylesheet"]').some(link => new URL(link.href).pathname === css.pathname)){
     const style = document.createElement('link');
     style.rel = 'stylesheet';
@@ -50,46 +50,13 @@ function installScripture(){
 installScripture();
 
 const stops=all('.stop'), views=all('.view');
-// Every scene starts with its own embedded image. Keep it in place until
-// the browser has both fetched and decoded the detailed illustration.
-const loading = new WeakSet();
-async function sharpen(scene){
-  if(!scene.dataset.detail || loading.has(scene)) return;
-  loading.add(scene);
-  const picture = new Image();
-  picture.alt = '';
-  const url = scene.dataset.detail;
-  try {
-    if(typeof picture.decode === 'function'){
-      picture.src = url;
-      await picture.decode();
-    } else {
-      await new Promise((resolve,reject)=>{
-        picture.onload = resolve;
-        picture.onerror = reject;
-        picture.src = url;
-      });
-    }
-    if(picture.naturalWidth && picture.naturalHeight){
-      scene.replaceChildren(picture);
-      delete scene.dataset.detail;
-    }
-  } catch {
-    // A missing large file never replaces the embedded artwork.
-  } finally {loading.delete(scene)}
-}
-views.forEach(sharpen);
-window.addEventListener('online',()=>views.forEach(sharpen));
-window.addEventListener('pageshow',event=>{if(event.persisted) views.forEach(sharpen)});
 function show(target, newMode='scripture'){
   const next=(target+readings.length)%readings.length;
   if(next===index && newMode===mode) return;
   index=next; mode=newMode;
   const r=readings[index];
-  sharpen(views[index]);
   page.dataset.station=index;
   page.dataset.mode=mode;
-  $('meta[name="theme-color"]').content=r.theme || (index===1?'#051d2e':'#fff2d9');
   stops.forEach((button,i)=>{
     if(i===index) button.setAttribute('aria-current','step');
     else button.removeAttribute('aria-current');

@@ -33,7 +33,7 @@ div.continue{gap:.8em;max-width:100%;flex-wrap:wrap;row-gap:0}
 /* The publisher renders and scrolls the verses, including its text-size controls. */
 html:has(#passage-viewer[open]){overflow:hidden;overscroll-behavior:none}
 #passage-viewer{
-  --paper:#fff8ea;--forest:#203e35;
+  --paper:#faf1e2;--forest:#0a1123;
   font:1rem/1.4 Sans,Arial,sans-serif;width:min(555px,95vw);
   max-width:95vw;max-height:94vh;max-height:94dvh;overflow:auto;
   margin:auto;padding:0;border:1px solid #dfcba4;border-radius:20px;
@@ -48,7 +48,7 @@ html:has(#passage-viewer[open]){overflow:hidden;overscroll-behavior:none}
   justify-content:space-between;padding:7px 10px 4px 19px;
   position:sticky;top:0;z-index:1;background:var(--paper)
 }
-#passage-viewer .passage-header h2{margin:0;color:#795027;font:700 1rem/1.25 Sans,Arial,sans-serif;letter-spacing:0;-webkit-text-stroke:0}
+#passage-viewer .passage-header h2{margin:0;color:#790e0b;font:700 1rem/1.25 Sans,Arial,sans-serif;letter-spacing:0;-webkit-text-stroke:0}
 #passage-viewer .passage-header svg{width:23px;height:23px;flex:none}
 .passage-header button{flex:none;justify-content:center;width:44px;height:44px;border-radius:50%}
 .passage-header button:hover{background:#ebdfc9}

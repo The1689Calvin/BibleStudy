@@ -8,7 +8,7 @@ Start with an existing study folder. Give the new study its own illustrations, r
 
 ```html
 <script defer src="readings.js"></script>
-<script defer src="../reader.js?v=8"></script>
+<script defer src="../reader.js?v=9"></script>
 ```
 
 The shared reader loads the LSB passage viewer and its styles automatically. Write references as plain text in the outline, readings, questions, prayers and commentary. No separate popup code or hand-written verse links are needed.
@@ -17,3 +17,5 @@ The shared reader loads the LSB passage viewer and its styles automatically. Wri
 - Give each reading a `range` such as `2:9` or `2:10a`. A short reference like `verse 9` uses the active reading's chapter. Use the full book, chapter and verse for cross-references.
 - In the homepage card, keep the reference in the heading and the Begin study link separate. Keep references outside navigation links and buttons.
 - Check a reference in the outline and a reflection. Closing the LSB window should return you to the same spot. The verses load from LSBible.org when opened.
+
+The library and readers share the parchment, EB Garamond fonts, and Bible emblem in `assets/`. Add one 500 by 372 engraving in `assets/plates/` per reading. Keep the views, navigation stops, and readings in matching order. Use relative paths when linking the reader stylesheet and artwork.
